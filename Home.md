@@ -4,7 +4,7 @@ Welcome to the MultiTenancyFramework Wiki!
 
 Everything you need to jump-start building multi-tenant applications in C# using any framework of your choice. What more, it's free!
 
-The goal of this project is to provide the framework needed to build multi-tenant .NET applications while using your preferred choice of ORM (NHibernate, EntityFramework, Dapper etc), IoC. IoC Container (SimpleInjector, AutoFac, StructureMap, Unity, etc) and web frameworks (MVC, NancyFx, etc). Once you make your choice of IoC comtainer, ORM and web framework, the corresponding packages in this project will provide the basic standard features of every application such as Authentication, Authorization, general and tenant-specific database operations etc.
+The goal of this project is to provide the framework needed to build multi-tenant .NET applications while using your preferred choice of ORM (NHibernate, EntityFramework, Dapper etc), IoC Container (SimpleInjector, AutoFac, StructureMap, Unity, etc) and web frameworks (MVC, NancyFx, etc). Once you make your choice of IoC comtainer, ORM and web framework, the corresponding packages in this project will provide the basic standard features of every application such as Authentication, Authorization, general and tenant-specific database operations etc.
 
 > Note: **Tenants** are referred to as **Institutions** in this solution.
 
