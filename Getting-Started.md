@@ -1,6 +1,6 @@
 # Installation
 
-At the minimum, you will need the core library `MultiTenancyFramework.Core` and a supported IoC container (i.e., an IoC container that implements `System.IServiceProvider` interface).One such IoC is [SimpleInjector](https://simpleinjector.org/) and we have provided a library for it: `MultiTenancyFramework.SimpleInjector`.
+At the minimum, you will need the core library `MultiTenancyFramework.Core` and a supported IoC container (i.e., an IoC container that implements `System.IServiceProvider` interface). One such IoC is [SimpleInjector](https://simpleinjector.org/) and we have provided a library for it: `MultiTenancyFramework.SimpleInjector`.
 
 > On a Visual Studio Project, you can launch `Manage Nuget Packages...` and search Nuget for `MultiTenancyFramework` to list all available libraries
 
@@ -28,6 +28,12 @@ For a normal (non-web) project, you can get `MultiTenancyFramework.NHibernate` f
 
     Install-Package MultiTenancyFramework.NHibernate
 
+___
+Below is the architecture diagram for the framework. It should help you understand better the relationships between the different libraries.
+
+![Architecture Diagram for MultiTenancyFramework](https://raw.githubusercontent.com/smbadiwe/MultiTenancyFramework/master/SolutionItems/SolutionArchitecture.PNG)
+
+_Figure: Architecture Diagram for the MultiTenancyFramework solution_
 
 ## Summary
 Concerning web-based development, we hope to provide in future implementations for more combinations of IoC, ORM/Data and Web frameworks. At the moment, we only have implementation for **SimpleInjector + NHibernate + MVC5** which only requires you to install only `MultiTenancyFramework.Mvc.NHibernate` and `MultiTenancyFramework.SimpleInjector`, and the rest will be added accordingly.
