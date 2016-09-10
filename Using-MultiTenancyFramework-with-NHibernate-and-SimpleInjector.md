@@ -1,0 +1,1 @@
+See the page in [Getting Started](https://github.com/smbadiwe/MultiTenancyFramework/wiki/Getting-Started) for installation guide and architectural overview. This page discusses some of the usage issues and shows code samples of how to achieve basic stuffs.
