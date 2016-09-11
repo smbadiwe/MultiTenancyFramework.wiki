@@ -38,5 +38,5 @@ _Figure: Architecture Diagram for the MultiTenancyFramework solution_
 ## Summary
 Concerning web-based development, we hope to provide in future implementations for more combinations of IoC, ORM/Data and Web frameworks. At the moment, we only have implementation for **SimpleInjector + NHibernate + MVC5** which only requires you to install only `MultiTenancyFramework.Mvc.NHibernate` and `MultiTenancyFramework.SimpleInjector`, and the rest will be added accordingly.
 
-Learn more about [using MultiTenancyFramework with NHibernate and SimpleInjector](https://github.com/smbadiwe/MultiTenancyFramework/wiki/Getting-Started)
+Learn more about [using MultiTenancyFramework with NHibernate and SimpleInjector](https://github.com/smbadiwe/MultiTenancyFramework/wiki/Using-MultiTenancyFramework-with-NHibernate-and-SimpleInjector)
 
