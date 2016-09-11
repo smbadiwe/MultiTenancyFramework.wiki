@@ -72,10 +72,11 @@ MyServiceLocator.SetIoCContainer(baseContainer.Container);
 //    using MultiTenancyFramework;
 
 //Tell your project you're using MultiTenancyFramework
-app.UseMultiTenancyFramework(new MultiTenancyFrameworkSettings
+var frameworkSettings = new MultiTenancyFrameworkSettings
 {
     //Set the properties you need to set. All have default values
-});
+};
+app.UseMultiTenancyFramework(frameworkSettings);
 
 //register UserManager and SignInManager
 app.CreatePerOwinContext<ApplicationUserManager>(ApplicationUserManager.Create);
@@ -109,7 +110,7 @@ app.UseCookieAuthentication(new CookieAuthenticationOptions
 {
     ExpireTimeSpan = TimeSpan.FromMinutes(30),
     AuthenticationType = DefaultAuthenticationTypes.ApplicationCookie,
-    LoginPath = new PathString("/Account/Login"),
+    LoginPath = new PathString(frameworkSettings.LoginPath), //"/Account/Login" is the default.
     Provider = new CookieAuthenticationProvider
     {
         // Enables the application to validate the security stamp when the user logs in.
@@ -125,3 +126,23 @@ app.UseCookieAuthentication(new CookieAuthenticationOptions
 
 ### User Request Authorization
 From a coding point of view, all you need do is let your Controllers inherit from `MultiTenancyFramework.Mvc.CoreController`. However, we recommend the following conventions:
+
++ If you add an Area, say `MyArea` to your MVC project, then add a base controller in the area that inherits from `CoreController`. In it, override `AreaName`, to return the your area name.
+```cs
+public abstract class MyAreaBaseController : CoreController
+{
+    public override string AreaName
+    {
+        get
+        {
+            return "MyArea";
+        }
+    }
+}
+```
++ If you have other things you want to handle centrally that we didn't include in `CoreController`, you can add an abstract base controller `BaseController` to your project. Let it inherit from `CoreController`. Then use it in all the places you would have used `CoreController`.
+
+## Other Handy Features
++ We strongly recommend you follow the standard MVC convention in creating and naming views, actions and controller, in addition to the ones [described above](#user-request-authorization)
++ In any controller, if need be, you can set (change) the name of the folder holding the views through the `.ViewFolder` property. The default is the name of the controller.
++ In a controller, you can get the full url (path name) of a view and save MVC framework of the need to search several folders for the appropriate view given the name only. To do so, call the method `GetViewName("enterViewName")` 
