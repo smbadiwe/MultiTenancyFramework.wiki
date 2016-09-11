@@ -142,6 +142,13 @@ public abstract class MyAreaBaseController : CoreController
 ```
 + If you have other things you want to handle centrally that we didn't include in `CoreController`, you can add an abstract base controller `BaseController` to your project. Let it inherit from `CoreController`. Then use it in all the places you would have used `CoreController`.
 
+## URL Routing
+Routing will already be handled when you [register MVC features and settings](#To-register-MVC-features-and-settings). However, when you add an Area (let's say the name of your area is `MyArea`) to your project, you will need to make a little adjustment.
++ Open the `MyAreaAreaRegistration` class generated
++ Replace the body of the `RegisterArea` method with the following line:
+    MultiTenancyFramework.Mvc.MvcUtility.RegisterArea(AreaName, context);
++ That's all!
+
 ## Other Handy Features
 + We strongly recommend you follow the standard MVC convention in creating and naming views, actions and controller, in addition to the ones [described above](#user-request-authorization)
 + In any controller, if need be, you can set (change) the name of the folder holding the views through the `.ViewFolder` property. The default is the name of the controller.
