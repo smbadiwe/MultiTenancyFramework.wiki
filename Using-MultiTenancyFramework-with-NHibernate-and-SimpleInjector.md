@@ -146,7 +146,9 @@ public abstract class MyAreaBaseController : CoreController
 Routing will already be handled when you [register MVC features and settings](#To-register-MVC-features-and-settings). However, when you add an Area (let's say the name of your area is `MyArea`) to your project, you will need to make a little adjustment.
 + Open the `MyAreaAreaRegistration` class generated
 + Replace the body of the `RegisterArea` method with the following line:
-    MultiTenancyFramework.Mvc.MvcUtility.RegisterArea(AreaName, context);
+```cs
+MultiTenancyFramework.Mvc.MvcUtility.RegisterArea(AreaName, context);
+```
 + That's all!
 
 ## Other Handy Features
